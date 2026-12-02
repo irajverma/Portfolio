@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ── 11. TYPING EFFECT FOR DESIGNATIONS ───────────────
-  const designations = ['Software Engineer', 'AI/ML Developer', 'Open Source Contributor'];
+  const designations = ['AI/ML & GenAI Engineer', 'Software Engineer', 'Full-Stack Developer'];
   const designationEl = document.querySelector('.hero-designations');
 
   if (designationEl) {
@@ -578,8 +578,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Experience section titles
     const expSectionTitles = document.querySelectorAll('.exp-section-title');
-    if (expSectionTitles[0]) expSectionTitles[0].textContent = t.exp_responsibilities;
-    if (expSectionTitles[1]) expSectionTitles[1].textContent = t.exp_achievements;
+    expSectionTitles.forEach((el, idx) => {
+      el.textContent = idx % 2 === 0 ? t.exp_responsibilities : t.exp_achievements;
+    });
 
     // Project outcomes titles
     const projOutcomes = document.querySelectorAll('.project-outcomes h4');
@@ -679,18 +680,20 @@ document.addEventListener('DOMContentLoaded', () => {
         return `about.txt      skills.txt      projects.txt      contact.txt`;
       }
       if (q === 'about' || q === 'cat about.txt') {
-        return `<span class="highlight">Raj Verma</span> is a Computer Science (AI & ML) sophomore at VIT Bhopal University. I am currently a Software Engineering Intern at <span class="success">FOSSEE, IIT Bombay</span>, where I engineered the LCCA module for the structural engineering platform Osdag. My GPA is 8.96 and I am an NCC Air Wing Captain.`;
+        return `<span class="highlight">Raj Verma</span> is a final-year B.Tech Computer Science (AI & ML) student at VIT Bhopal University (2023–2027, CGPA 8.99). He is a Python-first AI/ML &amp; Full-Stack Engineer who previously interned at <span class="success">The Main Capital</span> (Astro/TypeScript/Cloudflare) and <span class="success">FOSSEE, IIT Bombay</span> (Osdag LCCA module in Python/SQLite). He is AWS Certified AI Practitioner (AIF-C01) and an NCC Air Wing Captain.`;
       }
       if (q === 'skills' || q === 'cat skills.txt') {
         return `My Key Technical Skills:<br>
-        - <span class="highlight">Languages:</span> Python, JavaScript, Java, C++, HTML/CSS<br>
-        - <span class="highlight">Frameworks:</span> React, Node.js, Express, FastAPI, PyQt, scikit-learn<br>
-        - <span class="highlight">Cloud/DB:</span> AWS, SQL/SQLite, MongoDB, Supabase, Firebase`;
+        - <span class="highlight">Programming:</span> Python, SQL, TypeScript, JavaScript, HTML/CSS<br>
+        - <span class="highlight">AI/ML &amp; GenAI:</span> RAG Pipelines, LangChain, FAISS, ChromaDB, Vector DBs, MCP, NLP, LLM Integration<br>
+        - <span class="highlight">Backend &amp; Frontend:</span> FastAPI, Flask, Node.js, REST APIs, React, Next.js, Astro, Tailwind CSS, PyQt<br>
+        - <span class="highlight">Cloud &amp; DevOps:</span> AWS, Docker, Vercel, Cloudflare, Supabase, Firebase, SQLite, Git`;
       }
       if (q === 'projects' || q === 'cat projects.txt') {
         return `My Featured Projects:<br>
-        1. <span class="highlight">Wave Academy:</span> Full-stack school portal serving 1500+ students. Deployed at: <a href="https://wave-academy-jet.vercel.app/" target="_blank" style="color: var(--gold-300); text-decoration: underline;">wave-academy-jet.vercel.app</a><br>
-        2. <span class="highlight">Code Reviewer AI:</span> Automated architecture and security reviewer powered by Google Gemini API. Deployed at: <a href="https://ai-power-code-reviewer-raj-verma.vercel.app/" target="_blank" style="color: var(--gold-300); text-decoration: underline;">ai-power-code-reviewer-raj-verma.vercel.app</a>`;
+        1. <span class="highlight">Voice Cart (Nov 2026):</span> Multilingual voice-controlled shopping list (Next.js, TypeScript, Gemini API, Web Speech API). Live: <a href="https://voice-cart-three.vercel.app/" target="_blank" style="color: var(--gold-300); text-decoration: underline;">voice-cart-three.vercel.app</a><br>
+        2. <span class="highlight">Wave Academy (Sep 2026):</span> Full-stack platform serving 1,500+ students (React, TypeScript, FastAPI, Supabase, Firebase). Live: <a href="https://wave-academy-jet.vercel.app/" target="_blank" style="color: var(--gold-300); text-decoration: underline;">wave-academy-jet.vercel.app</a><br>
+        3. <span class="highlight">Code Reviewer AI (Aug 2026):</span> RAG-based code reviewer (&lt;3s insights) with FAISS, LangChain, Gemini API, FastAPI &amp; React. Live: <a href="https://ai-power-code-reviewer-raj-verma.vercel.app/" target="_blank" style="color: var(--gold-300); text-decoration: underline;">ai-power-code-reviewer-raj-verma.vercel.app</a>`;
       }
       if (q === 'contact' || q === 'cat contact.txt') {
         return `My Contact Channels:<br>
@@ -753,32 +756,39 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           id: 'education',
           triggers: ['college', 'university', 'study', 'vit', 'bhopal', 'cgpa', 'gpa', 'grade', 'school', 'degree', 'btech', 'education', 'studying', 'scores'],
-          response: `I study at <span class="highlight">VIT Bhopal University</span>. I am pursuing a B.Tech in Computer Science (AI & ML) with a cumulative GPA of <span class="highlight">8.96</span>.`
+          response: `I study at <span class="highlight">VIT Bhopal University</span> (2023–2027), pursuing a B.Tech in Computer Science (AI & ML) with a CGPA of <span class="highlight">8.99 / 10.0</span>.`
         },
         {
           id: 'internship',
-          triggers: ['intern', 'internship', 'work', 'experience', 'iit', 'bombay', 'fossee', 'osdag', 'lcca', 'job', 'project', 'industry'],
-          response: `I am a Software Engineering Intern at <span class="success">FOSSEE, IIT Bombay</span>. I engineered the Life Cycle Cost Assessment (LCCA) module for the open-source software Osdag using Python and SQLite.`
+          triggers: ['intern', 'internship', 'work', 'experience', 'iit', 'bombay', 'fossee', 'osdag', 'lcca', 'main', 'capital', 'funded', 'experts', 'astro', 'cloudflare', 'job', 'industry'],
+          response: `I completed two internships: <span class="success">Frontend Developer Intern at The Main Capital</span> (Aug–Oct 2026, built Funded Experts using Astro, TypeScript & Cloudflare) and <span class="success">Software Engineering Intern at FOSSEE, IIT Bombay</span> (Feb–May 2026, owned Osdag's LCCA module in Python & SQLite deployed to 500+ users).`
         },
         {
           id: 'hackathon',
           triggers: ['hackathon', 'hackmol', 'jalandhar', 'nit', 'competition', 'placement', 'screening', 'contest', 'coding'],
-          response: `I finished in the <span class="highlight">Top 10 Finalists</span> at HackMol 6.0 (NIT Jalandhar) and was a top performer out of 423+ students in the placement coding screening.`
+          response: `I finished in the <span class="highlight">Top 10 Finalists</span> at HackMol 6.0 (NIT Jalandhar), completed the LeetCode 100 Days Challenge, and was a top performer out of 423+ students in placement coding screening.`
         },
         {
           id: 'projects',
-          triggers: ['project', 'projects', 'build', 'wave', 'academy', 'code', 'reviewer', 'ai', 'supabase', 'firebase', 'gemini'],
+          triggers: ['project', 'projects', 'build', 'voice', 'cart', 'wave', 'academy', 'code', 'reviewer', 'ai', 'rag', 'faiss', 'langchain', 'supabase', 'firebase', 'gemini'],
           response: `My Featured Projects:<br>
-          1. <span class="highlight">Wave Academy:</span> School portal serving 1500+ students. Deployed: <a href="https://wave-academy-jet.vercel.app/" target="_blank" style="color: var(--gold-300); text-decoration: underline;">wave-academy-jet.vercel.app</a><br>
-          2. <span class="highlight">Code Reviewer AI:</span> Code review tool powered by Google Gemini API. Deployed: <a href="https://ai-power-code-reviewer-raj-verma.vercel.app/" target="_blank" style="color: var(--gold-300); text-decoration: underline;">ai-power-code-reviewer-raj-verma.vercel.app</a>`
+          1. <span class="highlight">Voice Cart:</span> Multilingual voice shopping list (Next.js, TypeScript, Gemini API, Web Speech API). Live: <a href="https://voice-cart-three.vercel.app/" target="_blank" style="color: var(--gold-300); text-decoration: underline;">voice-cart-three.vercel.app</a><br>
+          2. <span class="highlight">Wave Academy:</span> Full-stack platform serving 1,500+ students (React, TypeScript, FastAPI, Supabase, Firebase). Live: <a href="https://wave-academy-jet.vercel.app/" target="_blank" style="color: var(--gold-300); text-decoration: underline;">wave-academy-jet.vercel.app</a><br>
+          3. <span class="highlight">Code Reviewer AI:</span> RAG code reviewer (&lt;3s insights) with Python, FastAPI, LangChain, FAISS &amp; Gemini API. Live: <a href="https://ai-power-code-reviewer-raj-verma.vercel.app/" target="_blank" style="color: var(--gold-300); text-decoration: underline;">ai-power-code-reviewer-raj-verma.vercel.app</a>`
         },
         {
           id: 'skills',
-          triggers: ['skills', 'skill', 'tech', 'languages', 'python', 'javascript', 'react', 'aws', 'sql', 'frameworks', 'java', 'c++', 'tools'],
+          triggers: ['skills', 'skill', 'tech', 'languages', 'python', 'typescript', 'javascript', 'react', 'nextjs', 'astro', 'fastapi', 'langchain', 'faiss', 'rag', 'aws', 'docker', 'sql', 'frameworks', 'tools'],
           response: `My Technical Stack:<br>
-          - <span class="highlight">Languages:</span> Python, JavaScript, Java, C++, HTML/CSS<br>
-          - <span class="highlight">Frameworks:</span> React, Node.js, Express, FastAPI, PyQt, scikit-learn<br>
-          - <span class="highlight">Cloud/DB:</span> AWS, SQL/SQLite, MongoDB, Supabase, Firebase`
+          - <span class="highlight">Programming:</span> Python, SQL, TypeScript, JavaScript, HTML/CSS<br>
+          - <span class="highlight">AI/ML &amp; GenAI:</span> Machine Learning, NLP, RAG Pipelines, LangChain, FAISS, ChromaDB, MCP, LLM Integration<br>
+          - <span class="highlight">Backend &amp; Frontend:</span> FastAPI, Flask, Node.js, React, Next.js, Astro, Tailwind CSS, PyQt<br>
+          - <span class="highlight">Cloud &amp; DevOps:</span> AWS, Docker, Vercel, Cloudflare, Supabase, Firebase, SQLite, Git`
+        },
+        {
+          id: 'certifications',
+          triggers: ['cert', 'certificate', 'certification', 'certifications', 'aws', 'practitioner', 'mern', 'ethnus'],
+          response: `I hold the <span class="highlight">AWS Certified AI Practitioner (AIF-C01)</span> certification and <span class="highlight">MERN Full Stack Development (Ethnus)</span>, alongside Applied Machine Learning in Python (UMich/Coursera), Google IT Support, and Deloitte Job Simulation.`
         },
         {
           id: 'contact',
@@ -797,7 +807,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           id: 'suitability',
           triggers: ['why', 'hire', 'good', 'role', 'recruit', 'fit', 'suit', 'job', 'ai', 'developer', 'quality', 'strengths'],
-          response: `I am an exceptional candidate for AI/ML and Software Engineering roles. I bridge academic excellence (B.Tech AI/ML, 8.96 GPA) with solid industry contributions (IIT Bombay internship) and leadership (NCC Captain).`
+          response: `I am a Python-first AI/ML &amp; Full-Stack Engineer (B.Tech AI/ML, 8.99 CGPA, AWS Certified AI Practitioner) with shipped production experience at FOSSEE (IIT Bombay) and The Main Capital.`
         }
       ];
 
@@ -850,31 +860,41 @@ Name: Raj Verma
 Contact: Phone: +91-9807486339 | Email: i.rajverma8423@gmail.com | GitHub: github.com/irajverma | LinkedIn: linkedin.com/in/i-rajverma
 
 Education:
-- VIT Bhopal University: B.Tech in Computer Science (AI & ML), GPA: 8.96 (2023 - Present)
+- VIT Bhopal University: B.Tech in Computer Science (AI & ML), CGPA: 8.99 / 10.0 (2023 - 2027)
 - Pt. D.M. Mishra Memorial Public School, Kanpur: Class XII - 86.6% (2022)
 
 Experience:
-- Software Engineering Intern at FOSSEE, IIT Bombay (Osdag): Feb 2026 - Present (Remote).
-  * Contributed to Osdag, an open-source structural engineering software.
-  * Engineered the Life Cycle Cost Assessment (LCCA) module utilizing Python and SQLite to evaluate long-term structural costs.
-  * Executed software solution design, GUI enhancements, and technical troubleshooting to improve overall system stability.
-  * Participated in peer code reviews and technical documentation.
+- Frontend Developer Intern at The Main Capital (Aug 2026 - Oct 2026, Remote):
+  * Designed and built the Funded Experts company website using Astro and TypeScript, shipping production-facing pages.
+  * Deployed the site on Cloudflare, owned end-to-end delivery, and improved website UX and page-load performance for live traffic.
+- Software Engineering Intern at FOSSEE, IIT Bombay (Osdag LCCA Team) (Feb 2026 - May 2026, Remote):
+  * Owned the Life Cycle Cost Assessment (LCCA) module end-to-end using Python and SQLite; deployed to 500+ active engineering users.
+  * Designed integration and data-processing pipelines for structural cost datasets using reusable software design patterns.
+  * Improved PyQt GUI stability through automation-driven debugging; contributed to code reviews and documentation in a distributed Agile team of 12+ developers.
 
 Projects:
-- Wave Academy (May 2026): Full-stack educational portal supporting 1500+ students. Deployed at: https://wave-academy-jet.vercel.app/ (Built using React, TypeScript, Supabase, and Firebase).
-- Code Reviewer AI (Dec 2025): Full-stack AI code reviewer powered by Google Gemini API. Deployed at: https://ai-power-code-reviewer-raj-verma.vercel.app/ (Built using React and Express.js).
+- Voice Cart (Nov 2026): Hands-free multilingual (English, Hindi, Spanish) voice-controlled shopping list using Next.js, TypeScript, Gemini API, and Web Speech API. Live: https://voice-cart-three.vercel.app/
+- Wave Academy (Sep 2026): Sole developer of a full-stack platform serving 1,500+ active students with React, TypeScript, FastAPI, Supabase (PostgreSQL), Firebase, and Vercel; Excel ingestion reduced manual entry time by up to 40%. Live: https://wave-academy-jet.vercel.app/
+- Code Reviewer AI (Aug 2026): RAG pipeline using Python, FastAPI, Gemini API, LangChain, FAISS, React, and Vercel generating contextual code review insights in under 3 seconds. Live: https://ai-power-code-reviewer-raj-verma.vercel.app/
 
 Technical Skills:
-- Languages: Python, Java, C++, JavaScript, HTML, CSS
-- Cloud & Databases: AWS (S3, VPC, CloudWatch), SQL, SQLite, MongoDB, Supabase, Firebase
-- Frameworks & Libraries: React, Node.js, Express.js, Flask, FastAPI, scikit-learn, PyQt, Tailwind CSS
-- Core CS & Practices: Data Structures, Algorithms, Agile/CI-CD, SDLC, REST APIs, Application Security, System Design, Object-Oriented Programming
+- Programming: Python, SQL, TypeScript, JavaScript, HTML, CSS
+- AI/ML & GenAI: Machine Learning, NLP, RAG Pipelines, LangChain, FAISS, ChromaDB, Vector Databases, MCP, LLM Integration
+- Data & Databases: Data Processing, Data Ingestion, SQLite, Supabase (PostgreSQL), Firebase
+- Backend & APIs: FastAPI, Flask, Node.js, REST API Design, PyQt
+- Frontend: React, Next.js, Astro, Tailwind CSS
+- Cloud & DevOps: AWS, Docker, Vercel, Cloudflare, Git
+
+Certifications:
+- AWS Certified AI Practitioner (AIF-C01)
+- MERN Full Stack Development – Ethnus
+- Applied Machine Learning in Python (Coursera / University of Michigan)
+- Google IT Support & Deloitte Job Simulation
 
 Achievements:
 - Top 10 Finalist at HackMol 6.0 Hackathon (NIT Jalandhar).
 - Completed 100 Days Coding Challenge on LeetCode.
 - Ranked among top performers in PAT placement coding screening (out of 423+ students).
-- MERN Full Stack Certification from Ethnus.
 
 Leadership:
 - Insights Club Co-Lead (VIT Bhopal, 2025 - Present): Organized technical/AI sessions for 200+ students.

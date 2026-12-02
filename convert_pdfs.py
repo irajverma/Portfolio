@@ -10,6 +10,7 @@ pdf_files = [
     os.path.join(BASE, "Certificate", "MERN Full Stack.pdf"),
     os.path.join(BASE, "Certificate", "Deloite Job simulation.pdf"),
     os.path.join(BASE, "Certificate", "Applied Machine Learning in Python.pdf"),
+    os.path.join(BASE, "Certificate", "AWS Certified AI Practitioner certificate.pdf"),
     # Achievements (PDFs only)
     os.path.join(BASE, "Achievements", "NIT Jalandhar hackathon.pdf"),
     os.path.join(BASE, "Achievements", "SolVIT hackathon top 5.pdf"),
